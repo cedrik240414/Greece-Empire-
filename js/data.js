@@ -1,4 +1,4 @@
-// Spieldaten: Immobilien, Geschäfte, Läden, Story-Missionen, Jobs, Rennen, Packs, Adventskalender, Cheats
+// Spieldaten: Immobilien, Geschäfte, Läden, Jobs, Rennen, Packs, Adventskalender, Cheats
 import { ll, cityByName, POI } from './geo.js';
 import { BLOCK } from './world.js';
 
@@ -63,55 +63,6 @@ export const SHOP_VEHICLES = {
   air: ['prop', 'heli', 'jet', 'blimp', 'attackheli', 'fighter'],
   boats: ['speedboat', 'yacht', 'sub', 'flyyacht', 'cruise', 'carrier'],
 };
-
-// Story: 3 Charaktere, La Corona, FIB, Regierungsverschwörung „Projekt Hydra"
-export const STORY = [
-  { id: 'm1', char: 'jack', title: 'Ankunft in Athen', start: ['Athen', 0, 1], reward: 3000,
-    intro: ['Jack: Athen. Neue Stadt, neues Glück. Und keine einzige Drachme in der Tasche.', 'Unbekannter (Handy): Du bist Moretti? Ich hab gehört, du kannst fahren. Besorg dir einen Wagen und komm nach Piräus.'],
-    steps: [{ t: 'vehicle', text: 'Besorge dir ein Auto' }, { t: 'goto', city: 'Piräus', at: [0, 1], text: 'Fahre nach Piräus' }], outro: ['Kontakt: Nicht schlecht. La Corona sucht Leute wie dich.'] },
-  { id: 'm2', char: 'jack', title: 'Schutzgeld', start: ['Athen', 2, 1], reward: 6000,
-    intro: ['Vittorio (La Corona): Ein Kiosk in der Plaka zahlt nicht. Seine "Freunde" warten schon auf dich.'],
-    steps: [{ t: 'kill', city: 'Athen', at: [2, 3], n: 4, text: 'Erledige die Schläger' }, { t: 'goto', city: 'Athen', at: [2, 1], text: 'Kassiere das Schutzgeld' }], outro: ['Vittorio: Willkommen in der Familie, Jack.'] },
-  { id: 'm3', char: 'marco', title: 'Der Buchhalter', start: ['Thessaloniki', 0, 0], reward: 9000,
-    intro: ['Marco: Zahlen lügen nicht. Und La Corona schuldet mir eine Menge davon.', 'Marco: Zeit, die Polizei ein bisschen zu beschäftigen.'],
-    steps: [{ t: 'wanted', level: 2, text: 'Erhalte 2 Fahndungssterne' }, { t: 'lose', text: 'Hänge die Polizei ab' }], outro: ['Marco: Sauber. Die Bücher der Corona gehören jetzt mir.'] },
-  { id: 'm4', char: 'sofia', title: 'Die Yacht', start: ['Piräus', 0, -1], reward: 12000,
-    intro: ['Sofia: Der Don feiert auf seiner Yacht. Ich leihe mir sein Rennboot.'],
-    steps: [{ t: 'vehicle', type: 'speedboat', text: 'Stiehl ein Rennboot im Hafen Piräus' }, { t: 'goto', pos: [23.47, 37.76], text: 'Fahre nach Ägina' }], outro: ['Sofia: Schöne Aussicht. Der Don wird kochen vor Wut.'] },
-  { id: 'm5', char: 'jack', title: 'Hafen von Patras', start: ['Patras', 0, 1], reward: 15000,
-    intro: ['Vittorio: Ein rivalisierender Clan schmuggelt Waffen über Patras. Räum auf.'],
-    steps: [{ t: 'goto', city: 'Patras', at: [-1, -1], text: 'Fahre zum Hafen von Patras' }, { t: 'kill', city: 'Patras', at: [-1, -2], n: 6, text: 'Schalte die Schmuggler aus' }], outro: ['Jack: Die Waffen gehören jetzt uns.'] },
-  { id: 'm6', char: 'marco', title: 'Bankjob – Vorbereitung', start: ['Athen', -1, 0], reward: 10000,
-    intro: ['Marco: Für die Nationalbank brauchen wir Bohrer, Masken und einen Fluchtwagen.'],
-    steps: [{ t: 'goto', city: 'Athen', at: [3, -2], text: 'Hole den Bohrer' }, { t: 'goto', city: 'Athen', at: [-3, 2], text: 'Hole die Masken' }, { t: 'vehicle', type: 'sport', text: 'Besorge einen Sportwagen als Fluchtwagen (Autohaus oder klauen)' }], outro: ['Marco: Alles bereit.'] },
-  { id: 'm7', char: 'sofia', title: 'Der große Bankraub', start: ['Athen', 1, 1], reward: 150000,
-    intro: ['Sofia: Jetzt oder nie. Rein, Tresor auf, raus.'],
-    steps: [{ t: 'rob', city: 'Athen', at: [0, 0], time: 15, text: 'Plündere den Tresor der Nationalbank' }, { t: 'lose', text: 'Entkomme der Polizei' }], outro: ['Sofia: 150 Riesen. Und das ist erst der Anfang.'] },
-  { id: 'm8', char: 'jack', title: 'FIB auf den Fersen', start: ['Larisa', 0, 0], reward: 25000,
-    intro: ['Agent Harlan (FIB): Moretti. Wir beobachten dich.', 'Jack: Dann sollten sie besser zielen können.'],
-    steps: [{ t: 'kill', city: 'Larisa', at: [1, 1], n: 5, role: 'fib', text: 'Schalte das FIB-Team aus' }], outro: ['Jack: Das FIB wird nicht aufgeben...'] },
-  { id: 'm9', char: 'marco', title: 'Fluchtflug', start: ['Athen', 3, 0], reward: 30000,
-    intro: ['Marco: Ich muss untertauchen. Kreta klingt gut.'],
-    steps: [{ t: 'goto', airport: 0, text: 'Fahre zum Flughafen Athen' }, { t: 'vehicle', cat: 'plane', text: 'Steige in ein Flugzeug' }, { t: 'goto', airport: 2, r: 60, text: 'Fliege zum Flughafen Heraklion' }], outro: ['Marco: Willkommen auf Kreta.'] },
-  { id: 'm10', char: 'sofia', title: 'Das Dossier', start: ['Ioannina', 0, 0], reward: 20000,
-    intro: ['Sofia: Ein Informant hat ein Dossier über "Projekt Hydra" in einem Spukhaus versteckt.'],
-    steps: [{ t: 'goto', poi: 'hauntedHouse', text: 'Finde das Spukhaus bei Ioannina' }], outro: ['Sofia: Projekt Hydra... Minister Drakos steckt dahinter. Und das FIB arbeitet für ihn.'] },
-  { id: 'm11', char: 'jack', title: 'Projekt Hydra', start: ['Piräus', 1, 0], reward: 60000,
-    intro: ['Jack: Auf dem Flugzeugträger Hellas liegt der Beweis. Ich brauche den Kampfheli.'],
-    steps: [{ t: 'goto', poi: 'carrier', r: 80, text: 'Erreiche den Flugzeugträger (Boot/Heli)' }, { t: 'vehicle', type: 'attackheli', text: 'Stiehl den Kampfheli' }, { t: 'wanted', level: 3, text: 'Die Marine ist alarmiert!' }, { t: 'lose', text: 'Entkomme' }], outro: ['Jack: Mit dem Heli gehört uns der Himmel.'] },
-  { id: 'm12', char: 'marco', title: 'Der Minister', start: ['Thessaloniki', -1, 0], reward: 100000,
-    intro: ['Marco: Drakos hält eine Rede am Weißen Turm. Seine Leibwächter sind Söldner.'],
-    steps: [{ t: 'kill', poi: 'whiteTower', n: 8, role: 'fib', text: 'Schalte Drakos\' Leibwächter aus' }], outro: ['Marco: Drakos ist geflohen – aber seine Macht bröckelt.'] },
-  { id: 'm13', char: 'sofia', title: 'Verrat', start: ['Korinth', 0, 0], reward: 80000,
-    intro: ['Sofia: Der Don hat uns an das FIB verkauft. Ich hole ihn ein – auf der Olympia Odos!'],
-    steps: [{ t: 'race', track: 'korinth', text: 'Jage den Don über alle Checkpoints' }], outro: ['Sofia: Der Don ist erledigt. La Corona gehört jetzt uns.'] },
-  { id: 'm14', char: 'jack', title: 'Krieg um Athen', start: ['Athen', 0, -2], reward: 250000,
-    intro: ['Jack: Die letzten Corona-Loyalisten verschanzen sich an der Akropolis.'],
-    steps: [{ t: 'kill', poi: 'acropolis', n: 12, text: 'Erobere die Akropolis' }], outro: ['Jack: Athen gehört uns.'] },
-  { id: 'm15', char: 'marco', title: 'Imperium', start: ['Athen', -2, 0], reward: 1000000,
-    intro: ['Marco: Drakos will mit der Hydra-Rakete fliehen. Nicht mit uns.'],
-    steps: [{ t: 'goto', poi: 'rocket', r: 40, text: 'Fahre zur Raketenbasis bei Thessaloniki' }, { t: 'kill', poi: 'rocket', n: 10, role: 'fib', text: 'Besiege die Hydra-Truppen' }], outro: ['Sofia: Drakos ist verhaftet. La Corona, das FIB, die Regierung – alles unter unserer Kontrolle.', 'Jack: Willkommen im Greece Empire.'] },
-];
 
 export const RACE_TRACKS = {
   athen: { name: 'Athen Stadtrennen', city: 'Athen', pts: [[4, 0], [4, 3], [1, 4], [-2, 3], [-3, 0], [-2, -3], [1, -3], [4, 0]], prize: 15000 },

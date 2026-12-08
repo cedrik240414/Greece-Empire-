@@ -180,8 +180,8 @@ export const POI = {
   backroomsDoor: ll(23.79, 38.02),
   acropolis: ll(23.726, 37.972),
   whiteTower: ll(22.948, 40.628),
-  loop1: ll(23.9, 38.08),
-  loop2: ll(23.08, 40.6),
+  loop1: ll(23.25, 38.12),
+  loop2: ll(22.62, 40.7),
   carrier: ll(24.05, 37.4),
   cruise: ll(23.55, 37.85),
 };

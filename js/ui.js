@@ -4,7 +4,7 @@ import { POLYGONS, CITIES, AIRPORTS, MARINAS, POI } from './geo.js';
 import { VEHICLES, COLORS } from './vehicles.js';
 import { WEAPONS, WEAPON_ORDER } from './weapons.js';
 import { CHARACTERS } from './models.js';
-import { PROPERTIES, BUSINESSES, SHOP_VEHICLES, PACKS, ADVENT, CHEATS, FURNITURE, PAINTS, STORY, RACE_TRACKS, SECRETS } from './data.js';
+import { PROPERTIES, BUSINESSES, SHOP_VEHICLES, PACKS, ADVENT, CHEATS, FURNITURE, PAINTS, RACE_TRACKS, SECRETS } from './data.js';
 import { fmtMoney, clamp } from './util.js';
 import { sfx } from './audio.js';
 
@@ -137,7 +137,7 @@ export class UI {
     for (const c2 of CITIES) { x.beginPath(); x.arc((c2.x - X0) * S, (c2.z - X0) * S, Math.max(2, c2.r * S), 0, 7); x.fill(); }
     this.mapBase = c; this.mapS = S; this.mapX0 = X0;
   }
-  mapIcon(type) { return { armeria: ['🔫', '#f44'], cars: ['🚗', '#4af'], air: ['✈', '#4df'], boats: ['⚓', '#26f'], bank: ['$', '#3c6'], hospital: ['✚', '#fff'], garage: ['G', '#a6f'], jobs: ['J', '#fa0'], race: ['🏁', '#f6c'], property: ['🏠', '#6f6'], business: ['💼', '#fd0'], gas: ['⛽', '#f80'], story: ['!', '#ff0'], target: ['◎', '#ff0'], rocket: ['🚀', '#6af'], prison: ['⛓', '#88f'], enemy: ['●', '#f22'] }[type]; }
+  mapIcon(type) { return { armeria: ['🔫', '#f44'], cars: ['🚗', '#4af'], air: ['✈', '#4df'], boats: ['⚓', '#26f'], bank: ['$', '#3c6'], hospital: ['✚', '#fff'], garage: ['G', '#a6f'], jobs: ['J', '#fa0'], race: ['🏁', '#f6c'], property: ['🏠', '#6f6'], business: ['💼', '#fd0'], gas: ['⛽', '#f80'], target: ['◎', '#ff0'], rocket: ['🚀', '#6af'], prison: ['⛓', '#88f'], enemy: ['●', '#f22'] }[type]; }
   drawMap() {
     const cv = this.mapCanvas, x = cv.getContext('2d'), v = this.mapView, g = this.game;
     cv.width = cv.clientWidth * devicePixelRatio; cv.height = cv.clientHeight * devicePixelRatio;
@@ -178,7 +178,7 @@ export class UI {
     }
     const dot = (wx, wz, col, r = 3) => { c.fillStyle = col; c.beginPath(); c.arc((wx - p.x) * zoom, (wz - p.z) * zoom, r, 0, 7); c.fill(); };
     c.font = '13px sans-serif'; c.textAlign = 'center';
-    for (const m of g.markers) { const ic = this.mapIcon(m.icon ?? m.type); if (!ic || (m.hidden && m.icon !== 'enemy')) continue; const dx = (m.pos.x - p.x) * zoom, dz = (m.pos.z - p.z) * zoom; if (dx * dx + dz * dz > (S / 2) ** 2 && m.type !== 'mission' && m.type !== 'story' && m.type !== 'cp') continue; const l = Math.hypot(dx, dz), R = S / 2 - 10, f = l > R ? R / l : 1; c.save(); c.translate(dx * f, dz * f); c.rotate(-(g.player.camYaw - Math.PI)); c.fillStyle = ic[1]; c.fillText(ic[0], 0, 5); c.restore(); }
+    for (const m of g.markers) { const ic = this.mapIcon(m.icon ?? m.type); if (!ic || (m.hidden && m.icon !== 'enemy')) continue; const dx = (m.pos.x - p.x) * zoom, dz = (m.pos.z - p.z) * zoom; if (dx * dx + dz * dz > (S / 2) ** 2 && m.type !== 'mission' && m.type !== 'cp') continue; const l = Math.hypot(dx, dz), R = S / 2 - 10, f = l > R ? R / l : 1; c.save(); c.translate(dx * f, dz * f); c.rotate(-(g.player.camYaw - Math.PI)); c.fillStyle = ic[1]; c.fillText(ic[0], 0, 5); c.restore(); }
     for (const e of g.peds) if (e.alive && (e.role === 'police' || e.aggro || e.mission)) dot(e.pos.x, e.pos.z, e.role === 'police' ? '#36f' : '#f33');
     for (const pc of g.police) if (pc.v && !pc.v.destroyed) dot(pc.v.pos.x, pc.v.pos.z, Math.floor(g.time * 4) % 2 ? '#f33' : '#36f', 4);
     if (g.net) for (const r of g.net.remoteList()) dot(r.pos.x, r.pos.z, '#0ff', 4);
@@ -210,17 +210,14 @@ export class UI {
     const g = this.game, st = g.state;
     const chars = Object.entries(CHARACTERS).map(([k, c]) => `<button data-a="char" data-c="${k}" class="${st.char === k ? 'on' : ''}">${c.name}</button>`).join('');
     return `<h3>Charakter</h3><div class="row">${chars}</div>
-      <p>Geld: <b>${fmtMoney(st.money)}</b> · Story: <b>${st.story}/${STORY.length}</b> · Gartenzwerge: <b>${st.gnomes.length}/30</b> · Geheimnisse: <b>${st.secrets.length}/${Object.keys(SECRETS).length}</b></p>
+      <p>Geld: <b>${fmtMoney(st.money)}</b> · Gartenzwerge: <b>${st.gnomes.length}/30</b> · Geheimnisse: <b>${st.secrets.length}/${Object.keys(SECRETS).length}</b></p>
       <p>Kills: ${st.stats.kills} · Tode: ${st.stats.deaths} · Überfälle: ${st.stats.robberies} · Rennen: ${st.stats.races} · Verdient: ${fmtMoney(st.stats.earned)}</p>
       <p>Immobilien: ${st.properties.length} · Geschäfte: ${Object.keys(st.businesses).length} · Fahrzeuge: ${st.garage.length}</p>
       <h3>Geheimnisse</h3><div class="grid">${Object.entries(SECRETS).map(([k, s]) => `<div class="card ${st.secrets.includes(k) ? 'got' : ''}">${st.secrets.includes(k) ? '✔ ' + s.name : '???'}</div>`).join('')}</div>
       <div class="row"><button data-a="cancelmission">Aktive Mission abbrechen</button><button data-a="save">Speichern</button></div>`;
   }
   tab_missions() {
-    const st = this.game.state;
-    const story = STORY.map((m, i) => `<div class="card ${i < st.story ? 'got' : i === st.story ? 'cur' : ''}"><b>${i + 1}. ${m.title}</b><br><small>${this.charName(m.char)} · ${fmtMoney(m.reward)}</small>${i === st.story ? `<br><button data-a="gotomission">Auf Karte markieren</button>` : ''}</div>`).join('');
-    return `<h3>Story: Vom Kleinkriminellen zum Imperium</h3><div class="grid">${story}</div>
-      <h3>Jobs</h3><div class="row"><button data-a="job" data-j="taxi">🚕 Taxi</button><button data-a="job" data-j="kurier">📦 Kurier</button><button data-a="job" data-j="kopfgeld">🎯 Kopfgeld</button></div>
+    return `<h3>Jobs</h3><div class="row"><button data-a="job" data-j="taxi">🚕 Taxi</button><button data-a="job" data-j="kurier">📦 Kurier</button><button data-a="job" data-j="kopfgeld">🎯 Kopfgeld</button></div>
       <p><small>Online: Mitspieler in deiner Nähe erhalten bei Abschluss einen Bonus (gemeinsame Jobs). Überfälle: Tankstellen (⛽) und Banken ($) auf der Karte.</small></p>`;
   }
   tab_garage() {
@@ -356,7 +353,6 @@ export class UI {
       case 'char': if (g.player.vehicle) g.player.exit(); st.char = d.c; const pos = g.player.pos.clone(); g.player.setCharacter(d.c); g.player.pos.copy(pos); g.player.equip(st.weapon); this.refresh(); this.openMenu('status'); this.toast(`Du spielst jetzt ${this.charName(d.c)}`); g.net?.sendState(true); break;
       case 'cancelmission': g.missions.cancel(); this.closeMenu(); break;
       case 'save': g.save(); this.toast('Gespeichert'); break;
-      case 'gotomission': { const m = g.missions.storyMarker; if (m) this.waypoint = { x: m.pos.x, z: m.pos.z }; this.toast('Wegpunkt gesetzt'); break; }
       case 'job': this.closeMenu(); this.closeModal(); g.missions.startJob(d.j); break;
       case 'race': this.closeModal(); g.missions.startRace(d.t); break;
       case 'onlinerace': this.closeModal(); this.closeMenu(); if (!g.player.vehicle) { this.toast('Steig zuerst in ein Fahrzeug!'); break; } g.net?.createRace(d.t); break;

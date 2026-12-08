@@ -17,7 +17,7 @@ export const DEFAULT_STATE = () => ({
   v: 1, char: 'jack', money: 5000, health: 100, armor: 0,
   pos: null, weapons: { pistol: { mag: 15, reserve: 45 } }, weapon: 'pistol', locker: {},
   garage: [{ type: 'kleinwagen', color: 0xc0182a }], properties: [], propData: {},
-  businesses: {}, story: 0, gnomes: [], secrets: [], packs: [], advent: [], pets: [],
+  businesses: {}, gnomes: [], secrets: [], packs: [], advent: [], pets: [],
   stats: { kills: 0, deaths: 0, robberies: 0, races: 0, missions: 0, earned: 0 },
   jailUntil: 0, lastSeen: Date.now(), bounty: 0,
 });

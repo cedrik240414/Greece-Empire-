@@ -1,6 +1,6 @@
-// Missionen: Story, Jobs, Rennen (gemeinsamer Ziel-Runner)
+// Missionen: Jobs, Rennen (gemeinsamer Ziel-Runner)
 import * as THREE from 'three';
-import { STORY, RACE_TRACKS, corner } from './data.js';
+import { RACE_TRACKS, corner } from './data.js';
 import { ll, POI, AIRPORTS, cityByName } from './geo.js';
 import { Ped } from './npc.js';
 import { createMarker } from './models.js';
@@ -11,24 +11,9 @@ import { sfx } from './audio.js';
 export class Missions {
   constructor(game) { this.game = game; this.active = null; this.noCrime = false; }
 
-  // Story-Startmarker anlegen
-  refreshStoryMarker() {
-    const g = this.game;
-    if (this.storyMarker) { g.removeMarker(this.storyMarker); this.storyMarker = null; }
-    const m = STORY[g.state.story]; if (!m || this.active) return;
-    const [x, z] = corner(...m.start);
-    this.storyMarker = g.addMarker({ type: 'story', x, z, color: 0xffee00, h: 12, radius: 3, icon: 'story', label: `Mission: ${m.title} (${g.ui.charName(m.char)})`, inVehicle: true, onInteract: () => this.startStory() });
-  }
-  startStory() {
-    const g = this.game, m = STORY[g.state.story]; if (!m) return;
-    if (g.state.char !== m.char) { g.ui.toast(`Diese Mission spielt ${g.ui.charName(m.char)}. Wechsle im Menü (Tab) den Charakter.`, 4000); return; }
-    this.begin({ kind: 'story', def: m, title: m.title, steps: m.steps, reward: m.reward, outro: m.outro });
-    g.ui.dialog(m.intro);
-  }
   begin(a) {
     this.cancel(true);
     this.active = Object.assign({ i: -1, markers: [], enemies: [], t: 0 }, a);
-    if (this.storyMarker) { this.game.removeMarker(this.storyMarker); this.storyMarker = null; }
     this.game.ui.missionTitle(a.title);
     this.next();
   }
@@ -39,7 +24,6 @@ export class Missions {
     if (a.vehicle && !a.vehicle.destroyed && this.game.player.vehicle !== a.vehicle) a.vehicle.mission = false;
     this.active = null; this.game.ui.objective(null); this.game.ui.missionTitle(null); this.game.ui.timer(null);
     if (!silent) { this.game.ui.toast('Mission abgebrochen'); }
-    this.refreshStoryMarker();
   }
   clearStep() {
     const a = this.active; if (!a) return;
@@ -76,14 +60,14 @@ export class Missions {
   complete() {
     const a = this.active, g = this.game;
     this.clearStep();
-    if (a.kind === 'story') { g.state.story++; g.state.stats.missions++; }
+    g.state.stats.missions++;
     g.ui.bigText('MISSION ERFÜLLT', '#ffd700', `+${fmtMoney(a.reward)}`);
     g.addMoney(a.reward, 'Mission');
     if (a.outro) g.ui.dialog(a.outro);
     if (a.onComplete) a.onComplete();
     g.net?.send({ t: 'jobdone', x: g.player.pos.x, z: g.player.pos.z, reward: Math.floor(a.reward * 0.5), title: a.title });
     this.active = null; g.ui.objective(null); g.ui.missionTitle(null); g.ui.timer(null);
-    g.save(); this.refreshStoryMarker();
+    g.save();
     if (a.repeat) setTimeout(() => a.repeat(), 1500);
   }
   fail(why) { this.game.ui.bigText('MISSION GESCHEITERT', '#c0182a', why); this.cancel(true); }
@@ -92,7 +76,7 @@ export class Missions {
   onWantedCleared() { }
 
   update(dt) {
-    const a = this.active, g = this.game; if (!a) { if (!this.storyMarker && STORY[g.state.story] && !this._init) { this._init = true; this.refreshStoryMarker(); } return; }
+    const a = this.active, g = this.game; if (!a) return;
     const s = a.step, p = g.player.pos;
     a.t += dt;
     if (a.limit) { a.limit -= dt; g.ui.timer(a.limit); if (a.limit <= 0) return this.fail('Zeit abgelaufen'); }

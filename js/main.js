@@ -101,7 +101,7 @@ async function boot(auth, server, cloudSave) {
   ui.refresh();
   $('loading').style.display = 'none'; $('hud').style.display = 'block';
   ui.toast('Willkommen in Greece Empire! Tab = Menü, M = Karte', 5000);
-  if (!save) ui.dialog(['Jack: Athen… Hier fängt alles an.', 'Tipp: Der gelbe Marker „!" auf der Karte startet die Story.']);
+  if (!save) ui.dialog(['Jack: Athen… Hier fängt alles an.', 'Tipp: Jobs (J), Rennen (🏁) und Überfälle (⛽ / $) findest du auf der Karte (M).']);
   addEventListener('resize', onResize); onResize();
   document.addEventListener('visibilitychange', () => { if (document.hidden) game.save(); });
   addEventListener('beforeunload', () => game.save());
