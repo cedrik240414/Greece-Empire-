@@ -19,3 +19,11 @@ const sw = readFileSync('sw.js', 'utf8').replace(/const ASSETS = \[[\s\S]*?\];/,
   .replace(/greece-empire-v\d+/, 'greece-empire-' + Date.now());
 writeFileSync('dist/sw.js', sw);
 console.log('Build fertig → dist/');
+
+// Alternative zum [assets]-Upload: Spieldateien direkt in den Worker einbetten (wrangler.embedded.toml)
+import { readdirSync, statSync } from 'fs';
+const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', svg: 'image/svg+xml', png: 'image/png', webmanifest: 'application/manifest+json' };
+const files = {};
+(function walk(d) { for (const f of readdirSync(d)) { const p = d + '/' + f; if (statSync(p).isDirectory()) walk(p); else { const ext = f.split('.').pop(), bin = ext === 'png'; files[p.slice(4)] = { type: TYPES[ext] ?? 'application/octet-stream', bin, body: readFileSync(p, bin ? 'base64' : 'utf8') }; } } })('dist');
+mkdirSync('.build', { recursive: true });
+writeFileSync('.build/assets.js', 'export default ' + JSON.stringify(files) + ';\n');

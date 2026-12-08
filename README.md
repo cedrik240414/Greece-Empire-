@@ -11,8 +11,10 @@ Beliebigen statischen Webserver im Projektordner starten, z. B. `npx serve .`, d
 npm install
 npm run build      # gebündelt nach dist/
 npm run dev        # lokal mit Wrangler (Spiel + API + WebSocket)
-npm run deploy     # Worker „greece-empire" deployen
+npm run deploy     # Worker „greece-empire" deployen (Dateien über [assets])
+npm run deploy:embedded  # Alternative: Spieldateien direkt im Worker-Skript
 ```
+Live: https://greece-empire.cedrikve.workers.dev
 In `wrangler.toml` unter `[vars]` `ADMINS` (kommagetrennte Spielernamen) setzen – ohne Eintrag wird der erste
 registrierte Spieler Admin. Fallback-Server können in `config.js` (`GE_CONFIG.servers`) eingetragen werden.
 
