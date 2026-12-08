@@ -1,0 +1,16 @@
+{
+  "name": "greece-empire",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Greece Empire – Open-World-Browserspiel (Three.js) mit Cloudflare-Worker-Server",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "deploy": "node build.mjs && wrangler deploy",
+    "dev": "node build.mjs && wrangler dev"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "wrangler": "^3.90.0"
+  }
+}

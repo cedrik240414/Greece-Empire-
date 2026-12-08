@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Greece Empire</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0d2a4a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Greece Empire – Open-World-Actionspiel in ganz Griechenland">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+<script src="config.js"></script>
+</head>
+<body>
+<div id="game"></div>
+
+<div id="login" class="overlay">
+  <div class="panel loginpanel">
+    <h1>GREECE <span>EMPIRE</span></h1>
+    <p class="tag">Jack Moretti · Marco Bellini · Sofia Romano — vom Kleinkriminellen zum Herrscher Griechenlands</p>
+    <input id="loginname" placeholder="Spielername" autocomplete="username" maxlength="16">
+    <input id="loginpass" placeholder="Passwort" type="password" autocomplete="current-password">
+    <div class="row"><button class="onlinebtn primary" data-l="login">Anmelden</button><button class="onlinebtn" data-l="register">Registrieren</button></div>
+    <button data-l="offline">Offline spielen</button>
+    <div class="row q"><span>Grafik:</span><button data-l="quality" data-q="high">Hoch</button><button data-l="quality" data-q="medium">Mittel</button><button data-l="quality" data-q="low">Niedrig</button></div>
+    <p id="loginstatus"></p>
+  </div>
+</div>
+<div id="loading" class="overlay"><div class="spinner"></div><p id="loadtext">Lade…</p></div>
+<div id="devtools" class="overlay"><div class="panel"><h2>Entwicklertools erkannt</h2><p>Bitte schließe die Entwicklertools, um weiterzuspielen.</p></div></div>
+
+<div id="hud">
+  <div id="hud-top">
+    <div id="money">$0</div>
+    <div id="stars"></div>
+    <div id="weaponbox"><div id="weapon"></div><div id="ammo"></div></div>
+    <div id="charname"></div>
+  </div>
+  <div id="fps"></div>
+  <div id="mmwrap"><canvas id="minimap" width="180" height="180"></canvas>
+    <div class="bars"><div class="bar"><i id="hp"></i></div><div class="bar armor"><i id="armor"></i></div></div>
+    <div id="location"></div>
+  </div>
+  <div id="speedo"><div><span id="speed">0</span> km/h</div><small id="vname"></small><div class="bar"><i id="vhp"></i></div></div>
+  <div id="crosshair">+</div>
+  <div id="scope"></div>
+  <div id="toasts"></div>
+  <div id="bigtext"></div>
+  <div id="subtitle"></div>
+  <div id="missiontitle"></div>
+  <div id="objective"></div>
+  <div id="timer"></div>
+  <div id="jailtimer"></div>
+  <div id="progress"><span></span><div class="bar"><i></i></div></div>
+  <div id="prompt"></div>
+  <div id="dmgflash"></div>
+  <div id="chatbox"><div id="chatlog"></div><input id="chatinput" maxlength="200"></div>
+</div>
+
+<div id="touch">
+  <div id="stick"><div id="knob"></div></div>
+  <div class="tbtns">
+    <button data-act="fire" class="big red">🔫</button>
+    <button data-act="aim">🎯</button>
+    <button data-act="up">⤒</button>
+    <button data-act="down">⤓</button>
+    <button data-act="interact">E</button>
+    <button data-act="boost">⚡</button>
+    <button data-act="drift">↯</button>
+    <button data-act="special">🚀</button>
+    <button data-act="nextWeapon">⟳</button>
+    <button data-act="reload">R</button>
+  </div>
+  <div class="tbtns2"><button data-act="menu">☰</button><button data-act="map">🗺</button><button data-act="camera">👁</button><button data-act="chat">💬</button><button data-act="cheat">⌨</button></div>
+</div>
+
+<div id="map" class="overlay"><canvas id="mapcanvas"></canvas><div class="maphint">Mausrad: Zoom · Ziehen: Verschieben · Klick: Wegpunkt · M: Schließen</div></div>
+<div id="menu" class="overlay"><div class="panel wide"><div class="mhead"><div id="menutabs"></div><button id="menuclose">✕</button></div><div id="menubody"></div></div></div>
+<div id="modal" class="overlay"><div class="panel wide"><div class="mhead"><h2 id="modaltitle"></h2><button id="modalclose">✕</button></div><div id="modalbody"></div></div></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

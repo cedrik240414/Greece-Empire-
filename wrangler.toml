@@ -1,0 +1,22 @@
+# Cloudflare Worker: liefert das Spiel (dist/) aus und betreibt den Online-Server.
+# Deploy:  npm install && npm run build && npx wrangler deploy
+name = "greece-empire"
+main = "server/worker.js"
+compatibility_date = "2024-11-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "GameRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GameRoom"]
+
+[vars]
+SERVER_NAME = "Greece Empire Server"
+# Kommagetrennte Admin-Namen. Leer = der erste registrierte Spieler wird Admin.
+ADMINS = ""
